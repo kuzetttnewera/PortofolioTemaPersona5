@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>KUZETZX · PORTFOLIO</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="home">
+
+<!-- Background art layers -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-layer" id="bg-stripes"></div>
+  <svg class="bg-star" style="left:6%;top:8%;width:26vmax;height:26vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#000"/>
+  </svg>
+  <svg class="bg-star s2" style="right:4%;bottom:6%;width:34vmax;height:34vmax" viewBox="0 0 100 100">
+    <polygon points="50,0 60,35 98,35 68,57 78,94 50,72 22,94 32,57 2,35 40,35" fill="#fff"/>
+  </svg>
+  <!-- Per-screen menu artwork: assets/menus/<screen>.jpg
+       Each falls back to the CSS stripes if its file is missing -->
+  <img class="menu-art" id="art-home" src="assets/menus/home.jpg" alt=""
+       onload="document.body.classList.add('has-art-home')" onerror="this.remove()">
+  <img class="menu-art" id="art-projects" src="assets/menus/projects.jpg" alt=""
+       onload="document.body.classList.add('has-art-projects')" onerror="this.remove()">
+  <img class="menu-art" id="art-skills" src="assets/menus/skills.jpg" alt=""
+       onload="document.body.classList.add('has-art-skills')" onerror="this.remove()">
+  <img class="menu-art" id="art-about" src="assets/menus/about.jpg" alt=""
+       onload="document.body.classList.add('has-art-about')" onerror="this.remove()">
+  <img class="menu-art" id="art-contact" src="assets/menus/contact.jpg" alt=""
+       onload="document.body.classList.add('has-art-contact')" onerror="this.remove()">
+  <img class="menu-art" id="art-credits" src="assets/menus/credit.jpg" alt=""
+       onload="document.body.classList.add('has-art-credits')" onerror="this.remove()">
+  <img class="menu-art" id="art-games" src="assets/menus/games.jpg" alt=""
+       onload="document.body.classList.add('has-art-games')" onerror="this.remove()">
+  <div class="bg-layer" id="bg-halftone"></div>
+  <div class="bg-layer" id="bg-vignette"></div>
+</div>
+<div id="slash" aria-hidden="true"></div>
+
+<!-- Hero art: drop your file at assets/hero.png (transparent PNG looks best) -->
+<img id="hero-art" src="assets/hero.png" alt="" onerror="this.remove()">
+
+<!-- Screen transition wipe -->
+<div id="wipe" aria-hidden="true">
+  <div class="pane p3"></div>
+  <div class="pane p2"></div>
+  <div class="pane p1"></div>
+  <div class="flash"></div>
+</div>
+
+<!-- Custom animated cursor + select sound -->
+<div id="cursor" aria-hidden="true"></div>
+<audio id="sfx-select" src="assets/sfx/select.mp3" preload="auto"></audio>
+
+<div id="shell">
+  <div id="hud-top">
+    <div class="hud-tag">Portfolio // Karim Muhammad Syafi'i</div>
+    <div class="hud-location" aria-label="Lokasi: Jawa Tengah, Indonesia">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span>Jawa Tengah, Indonesia</span>
+    </div>
+  </div>
+
+  <div id="stage">
+
+    <!-- HOME -->
+    <section class="screen active" id="screen-home" aria-label="Main menu">
+      <div id="intro-eyebrow">Looking Cool Kujet</div>
+      <h1 id="big-name">
+        <span class="ransom" data-ransom="Kuzetzx"></span>
+        <span class="ransom" data-ransom=""></span>
+      </h1>
+      <p id="tagline">
+       Yo, Gw Karim. Aku Seorang Gamer Dan Programer, suka desain maupun menonton anime.
+      </p>
+      <nav id="menu" aria-label="Sections">
+        <button class="menu-item sel" data-target="projects">
+          <span class="ransom" data-ransom="PROJECTS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="skills">
+          <span class="ransom" data-ransom="SKILLS"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="about">
+          <span class="ransom" data-ransom="ABOUT"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="contact">
+          <span class="ransom" data-ransom="CONTACT"></span><span class="cursor-mark">◀</span>
+        </button>
+        <button class="menu-item" data-target="credits">
+          <span class="ransom" data-ransom="CREDITS"></span><span class="cursor-mark">◀</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="screen sub" id="screen-projects" aria-label="Projects">
+      <div class="screen-head"><span class="ransom" data-ransom="PROJECTS"></span></div>
+      <button class="back-hint" data-back aria-label="Kembali ke menu utama"><span class="k-esc">ESC · </span>Back</button>
+      <div class="grid-label"><span class="bar"></span>Featured</div>
+      <div id="feat-grid" class="grid"></div>
+      <div class="grid-label"><span class="bar"></span>All repositories</div>
+      <div id="repo-status">Contacting GitHub…</div>
+      <div id="repo-grid" class="grid"></div>
+    </section>
+
+    <!-- SKILLS (+ HOBI: tab di dalam layar ini, logika di js/hobi.js) -->
+    <section class="screen sub" id="screen-skills" aria-label="Skills">
+      <div class="screen-head"><span class="ransom" id="skills-head" data-ransom="SKILLS"></span></div>
+      <button class="back-hint" data-back aria-label="Kembali ke menu utama"><span class="k-esc">ESC · </span>Back</button>
+
+      <div class="sk-tabs" role="tablist" aria-label="Skills dan Hobi">
+        <button type="button" class="sk-tab on" role="tab" data-sk="skills" aria-selected="true">Skills</button>
+        <button type="button" class="sk-tab" role="tab" data-sk="hobi" aria-selected="false">Hobi</button>
+      </div>
+
+      <div id="sk-view-skills"><div id="skills-body"></div></div>
+
+      <div id="sk-view-hobi" hidden>
+        <div class="hb-sub" role="tablist" aria-label="Kategori hobi">
+          <button type="button" class="hb-subtab on" role="tab" data-hb="game" aria-selected="true">Game</button>
+          <button type="button" class="hb-subtab" role="tab" data-hb="hobi" aria-selected="false">Hobi</button>
+        </div>
+        <div id="hb-game">
+          <div class="hb-chips" id="hb-game-nav"></div>
+          <article class="hb-game" id="hb-game-body"></article>
+        </div>
+        <div id="hb-hobi" hidden><div class="hb-hobbies" id="hb-hobby-grid"></div></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="screen sub align-right" id="screen-about" aria-label="About">
+      <div class="screen-head"><span class="ransom" data-ransom="ABOUT"></span></div>
+      <button class="back-hint" data-back aria-label="Kembali ke menu utama"><span class="k-esc">ESC · </span>Back</button>
+      <div class="paper">
+        <!-- Taruh foto profil di assets/me.jpg untuk mengisi frame foto instan ini. -->
+        <figure class="about-photo">
+          <div class="about-photo-frame">
+            <img src="assets/me.jpg" alt="Kuzetzx"
+                 onload="this.parentElement.classList.add('has-photo')"
+                 onerror="this.hidden=true">
+            <div class="about-photo-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 48 40">
+                <path d="M5 10h9l3-5h14l3 5h9a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3Z"/>
+                <circle cx="24" cy="22" r="8"/>
+                <circle cx="38" cy="15" r="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption>Kuzetzx · xztezuK</figcaption>
+        </figure>
+        <p class="quote">I Almost Scary How Good I Am</p>
+        <br>
+        <p>Aku <strong>Karim</strong>, biasa dipanggil <strong>Kujet</strong> Di Dunia Maya Akrab Dengan Sapaan <strong>Kuzet</strong>.
+        Aku tinggal di daerah <span class="stamp">Jawa Tengah</span>, kawasan yang
+        banyak pabriknya. Sekolah Di Smk, Mengambil Jurusan Rekayasa Perangkat Lunak Dan Suka Game.</p>
+        <br>
+        <p>Saya Gemar Bermain Game dan Membuat Aplikasi.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen sub align-right" id="screen-contact" aria-label="Contact">
+      <div class="screen-head"><span class="ransom" data-ransom="CONTACT"></span></div>
+      <button class="back-hint" data-back aria-label="Kembali ke menu utama"><span class="k-esc">ESC · </span>Back</button>
+      <div class="paper" style="max-width:620px">
+        <p>Mau ngobrol atau kerja bareng? Kirim pesan lewat form di bawah, atau cari aku di salah satu link ini:</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact-chip" href="mailto:kuzetttnewera@gmail.com"><span>Email ✉</span></a>
+        <a class="contact-chip" href="https://github.com/kuzetttnewera" target="_blank" rel="noopener"><span>GitHub ↗</span></a>
+        <a class="contact-chip" href="https://www.instagram.com/rmzz.ghl/" target="_blank" rel="noopener"><span>Instagram ↗</span></a>
+        <a class="contact-chip" href="https://www.tiktok.com/@imrimmzactly" target="_blank" rel="noopener"><span>TikTok ↗</span></a>
+      </div>
+
+      <!-- Message form — relayed to your inbox via formsubmit.co.
+           NOTE: the first-ever submission emails you a one-time activation link. -->
+      <form id="contact-form" class="paper" style="max-width:620px" novalidate>
+        <div class="form-head">Kirim pesan</div>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" required maxlength="100" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Your email</span>
+          <input type="email" name="email" required maxlength="150" autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" required rows="5" maxlength="3000"></textarea>
+        </label>
+        <!-- honeypot: bots fill this, humans never see it -->
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off"
+               style="position:absolute;left:-5000px" aria-hidden="true">
+        <div class="form-foot">
+          <button type="submit" class="cv-btn form-send"><span>Send it ➤</span></button>
+          <div id="form-status" role="status"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- CREDITS -->
+    <section class="screen sub align-right" id="screen-credits" aria-label="Credits">
+      <div class="screen-head"><span class="ransom" data-ransom="CREDITS"></span></div>
+      <button class="back-hint" data-back aria-label="Kembali ke menu utama"><span class="k-esc">ESC · </span>Back</button>
+      <p class="credits-intro">Saya Mengambil Project Dari <strong>Omicron69</strong> Yang Saya Modifikasi Sendiri Dan Tetap Memberikan Kredit Kepada Kreator Asli.</p>
+      <h2 class="credits-section-head"><span class="ransom" data-ransom="CREATOR"></span></h2>
+      <div id="credits-list" class="credits-list" aria-live="polite"></div>
+    </section>
+
+  </div>
+
+  <div id="hud-bottom">
+    <span><span class="key">↑↓</span>Select</span>
+    <span><span class="key">Enter</span>Confirm</span>
+    <span><span class="key">Esc</span>Back</span>
+    <span style="margin-left:auto;opacity:.8" id="clock"></span>
+  </div>
+</div>
+
+<!-- Music player: tombol kanan bawah + widget kiri (logika di js/music.js, lagu di assets/music/) -->
+<button id="music-fab" type="button" aria-label="Buka pemutar musik" aria-controls="music-panel" aria-expanded="false">
+  <span class="mf-in">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6.5l10-2V16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.8" cy="18" r="2.8" fill="currentColor"/><circle cx="16.8" cy="16" r="2.8" fill="currentColor"/></svg>
+  </span>
+</button>
+
+<aside id="music-panel" tabindex="-1" aria-label="Pemutar musik" aria-hidden="true">
+  <div class="mp-head">
+    <button type="button" id="mp-audio" class="mp-chip" aria-pressed="true"><span id="mp-audio-txt">AUDIO ON</span></button>
+    <button type="button" id="mp-close" class="mp-x" aria-label="Tutup pemutar musik">✕</button>
+  </div>
+
+  <section class="mp-card mp-now" aria-label="Sedang diputar">
+    <div class="mp-now-row">
+      <span class="mp-tag">NOW</span>
+      <div class="mp-now-txt">
+        <div class="mp-title" id="mp-title">Belum ada lagu</div>
+        <div class="mp-artist" id="mp-artist"></div>
+      </div>
+      <button type="button" id="mp-play" class="mp-play" aria-label="Putar">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.4" height="15" fill="currentColor"/><rect x="13.6" y="4.5" width="4.4" height="15" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <input type="range" id="mp-seek" class="mp-range" min="0" max="1000" value="0" step="1" aria-label="Posisi lagu">
+    <div class="mp-times"><span id="mp-cur">0:00</span><span class="mp-hint">SCROLL ↕ PILIH LAGU</span><span id="mp-dur">--:--</span></div>
+    <div class="mp-msg" id="mp-msg" role="status"></div>
+  </section>
+
+  <label class="mp-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.6"/></svg>
+    <input type="search" id="mp-q" placeholder="Cari judul / artis…" autocomplete="off" spellcheck="false" aria-label="Cari lagu">
+  </label>
+
+  <div class="mp-list" id="mp-list" role="listbox" aria-label="Daftar lagu"></div>
+
+  <div class="mp-foot">
+    <button type="button" id="mp-prev" class="mp-btn">◀ PREV</button>
+    <input type="range" id="mp-vol" class="mp-range mp-vol" min="0" max="100" value="70" aria-label="Volume">
+    <button type="button" id="mp-next" class="mp-btn">NEXT ▶</button>
+  </div>
+</aside>
+
+<!-- MVC: model = data, view = DOM, controller = events -->
+<!-- Lightbox gambar hobi -->
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button type="button" id="lb-close" aria-label="Tutup">✕</button>
+  <button type="button" id="lb-prev" aria-label="Gambar sebelumnya">◀</button>
+  <img id="lb-img" alt="">
+  <button type="button" id="lb-next" aria-label="Gambar berikutnya">▶</button>
+  <div id="lb-count"></div>
+</div>
+
+<script src="js/model.js" defer></script>
+<script src="js/view.js" defer></script>
+<script src="js/playlist.js" defer></script>
+<script src="js/music.js" defer></script>
+<script src="js/hobi.js" defer></script>
+<script src="js/controller.js" defer></script>
+</body>
+</html>
